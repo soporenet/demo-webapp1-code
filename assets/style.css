@@ -1,0 +1,77 @@
+/* Minimal, responsive CSS */
+:root{--bg:#f6f8fb;--card:#ffffff;--accent:#0066cc;--muted:#666}
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;margin:0;background:var(--bg);color:#111}
+.container{max-width:960px;margin:0 auto;padding:16px}
+.site-header{background:#fff;border-bottom:1px solid #e6e9ef}
+.site-header .container{display:flex;align-items:center;justify-content:space-between}
+.site-header h1{font-size:1.125rem;margin:0}
+.site-header a{color:var(--accent);text-decoration:none}
+nav a{margin-left:12px}
+.btn{padding:6px 10px;background:var(--accent);color:white;border-radius:6px}
+.content{padding:28px 16px}
+.card{background:var(--card);padding:18px;border-radius:10px;box-shadow:0 6px 18px rgba(16,24,40,0.06);margin-top:14px}
+.row{display:flex;gap:12px;align-items:center}
+input[type=email],input[type=password]{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;margin-bottom:10px}
+button{background:var(--accent);color:white;border:none;padding:10px 14px;border-radius:8px;cursor:pointer}
+button:disabled{opacity:0.6;cursor:not-allowed}
+.link{color:var(--accent);text-decoration:none}
+.site-footer{padding:18px 0;text-align:center;color:var(--muted);font-size:0.9rem}
+.message{margin-top:10px;color:#c53030}
+@media(min-width:700px){.site-header h1{font-size:1.25rem}}
+
+
+-- FILE: assets/main.js --
+// Minimal client-side behavior for the sample site
+document.addEventListener('DOMContentLoaded',function(){
+const y = new Date().getFullYear();
+const d1 = document.getElementById('year');
+const d2 = document.getElementById('year2');
+if(d1) d1.textContent = y;
+if(d2) d2.textContent = y;
+
+
+const form = document.getElementById('loginForm');
+if(!form) return;
+
+
+const email = document.getElementById('email');
+const pass = document.getElementById('password');
+const msg = document.getElementById('message');
+const btn = document.getElementById('submitBtn');
+
+
+form.addEventListener('submit', function(evt){
+evt.preventDefault();
+msg.textContent = '';
+
+
+// Basic validation (browser already validates required/minlength)
+if(!email.value || !pass.value){
+msg.textContent = 'Please fill both fields.';
+return;
+}
+
+
+btn.disabled = true;
+btn.textContent = 'Signing in...';
+
+
+// Fake login — replace with real backend endpoint
+setTimeout(() => {
+// For demo: accept any password that includes "demo" keyword
+if(pass.value.toLowerCase().includes('demo')){
+msg.style.color = 'green';
+msg.textContent = 'Login successful (demo). Redirecting to home...';
+setTimeout(()=> location.href='/', 900);
+} else {
+msg.style.color = '#c53030';
+msg.textContent = 'Invalid credentials for demo. Try a password containing "demo".';
+btn.disabled = false;
+btn.textContent = 'Sign in';
+}
+}, 700);
+});
+});
+
+

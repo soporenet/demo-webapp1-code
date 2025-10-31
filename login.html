@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sample Site — Login</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="site-header">
+<div class="container">
+<h1><a href="/">My Sample Site</a></h1>
+<nav>
+<a href="/">Home</a>
+</nav>
+</div>
+</header>
+
+
+<main class="container content">
+<h2>Login</h2>
+
+
+<form id="loginForm" class="card" action="#" onsubmit="return false;">
+<label for="email">Email</label>
+<input id="email" name="email" type="email" placeholder="you@example.com" required>
+
+
+<label for="password">Password</label>
+<input id="password" name="password" type="password" placeholder="••••••••" minlength="6" required>
+
+
+<div class="row">
+<button id="submitBtn" type="submit">Sign in</button>
+<a class="link" href="/">Back to Home</a>
+</div>
+
+
+<p id="message" class="message" aria-live="polite"></p>
+</form>
+
+
+</main>
+
+
+<footer class="site-footer">
+<div class="container">© <span id="year2"></span> Sample Site</div>
+</footer>
+
+
+<script src="/assets/main.js"></script>
+</body>
+</html>
